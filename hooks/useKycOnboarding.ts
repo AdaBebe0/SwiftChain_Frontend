@@ -25,6 +25,9 @@ const fileField = (label: string) =>
     })
     .refine((f) => !(f instanceof File) || KYC_ALLOWED_TYPES.includes(f.type), {
       message: `${label} must be PDF, JPG, or PNG`,
+    })
+    .refine((f) => !(f instanceof File) || /\.(pdf|jpe?g|png)$/i.test(f.name), {
+      message: `${label} must have a .pdf, .jpg, .jpeg, or .png extension`,
     });
 
 const schema = z.object({
